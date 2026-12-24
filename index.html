@@ -86,7 +86,7 @@ async function doAuth(signup) {
     $('authStatus').textContent = 'Conectando con Supabase...';
     const data = await auth(signup ? 'signup' : 'token?grant_type=password', signup ? {email, password, data: {role: $('role').value}} : {email, password});
     token = data.access_token || '';
-    $('authStatus').textContent = token ? 'Sesión iniciada: ' + (data.user?.email || email) : 'Solicitud recibida. Revisá tu correo para confirmar la cuenta si Supabase lo solicita.';
+    $('authStatus').textContent = token ? '¡Bienvenido a SCE-SOLUCIONES CONSTRUCTIVAS APP!' : 'Solicitud recibida. Revisá tu correo para confirmar la cuenta si Supabase lo solicita.';
     $('logout').hidden = !token;
   } catch (e) {
     $('authStatus').textContent = e instanceof TypeError ? 'No se pudo conectar con Supabase. Revisá la conexión, la URL y la consola del navegador.' : e.message;
