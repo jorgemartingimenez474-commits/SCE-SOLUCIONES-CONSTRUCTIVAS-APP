@@ -6,8 +6,8 @@
 <section id="market" class="card" hidden style="margin-top:20px"><h2>Mercado de proveedores</h2><p>Próxima etapa: catálogo, precios, disponibilidad y solicitudes de cotización.</p><p class="pill">Esta sección todavía no está conectada a un catálogo real.</p></section><section id="works" class="card" hidden style="margin-top:20px"><h2>Mis obras</h2><p>Próxima etapa: proyectos, tareas, gastos y seguimiento.</p><p class="pill">Todavía no se guardan obras en la base de datos.</p></section></main><footer>© SCE-CONSTRUAPP · Prototipo funcional de cálculo y autenticación configurable</footer>
 <script>
 // Reemplazar SOLO con los valores publicos de Supabase. Nunca insertar service_role ni claves secretas.
-const SUPABASE_URL = 'https://tu-proyecto.supabase.co';
-const SUPABASE_ANON_KEY = 'tu-clave-publica';
+const SUPABASE_URL = 'TU_URL_DE_SUPABASE';
+const SUPABASE_ANON_KEY = 'TU_PUBLISHABLE_KEY';
 const $=id=>document.getElementById(id);
 for(const b of document.querySelectorAll('[data-tab]')) b.addEventListener('click',()=>{for(const s of document.querySelectorAll('main section'))s.hidden=s.id!==b.dataset.tab;});
 $('kind').addEventListener('change',()=>{const k=$('kind').value;$('thickBox').hidden=k!=='concrete';$('openBox').hidden=k==='concrete'||k==='floor';$('brickBox').hidden=k!=='bricks';$('paintBox').hidden=k!=='paint';$('floorBox').hidden=k!=='floor';});
